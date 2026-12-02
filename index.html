@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Mahmoud Abd Elkarem — Data Analyst Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f4f2ec;
+    --bg-deep:#ebe8df;
+    --panel:#fffdf8;
+    --panel-2:#f8f6f0;
+    --ink:#191c1a;
+    --ink-soft:#454b47;
+    --ink-faint:#767d78;
+    --line:#d9d4c7;
+    --accent:#a8741a;
+    --accent-strong:#8a5c10;
+    --accent-soft:#f3e7cf;
+    --teal:#1e5c4c;
+    --teal-soft:#dcebe4;
+    --red:#b3402e;
+    --shadow:0 18px 50px rgba(25,28,26,.14);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101210;
+      --bg-deep:#0b0c0b;
+      --panel:#181a17;
+      --panel-2:#1e201c;
+      --ink:#f0ede4;
+      --ink-soft:#c6c9c0;
+      --ink-faint:#8f948a;
+      --line:#33362f;
+      --accent:#d9a441;
+      --accent-strong:#eec26a;
+      --accent-soft:#3a2f16;
+      --teal:#5cb598;
+      --teal-soft:#1d332a;
+      --red:#e07a63;
+      --shadow:0 18px 50px rgba(0,0,0,.5);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:"Archivo",system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    overflow:hidden;
+  }
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+  /* ---------- chrome ---------- */
+  .topbar{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:14px clamp(16px,4vw,44px);
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:baseline;gap:12px;min-width:0}
+  .brand .name{font-weight:800;letter-spacing:.02em;font-size:15px;white-space:nowrap}
+  .brand .role{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);white-space:nowrap}
+  @media (max-width:560px){.brand .role{display:none}}
+  .counter{font-size:13px;color:var(--ink-soft);letter-spacing:.08em}
+  .counter b{color:var(--accent-strong);font-weight:600}
+
+  .controls{
+    position:fixed;inset:auto 0 0 0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:12px clamp(16px,4vw,44px) calc(12px + env(safe-area-inset-bottom));
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);
+  }
+  .navbtn{
+    appearance:none;border:1px solid var(--line);background:var(--panel);
+    color:var(--ink);border-radius:999px;
+    min-width:48px;min-height:48px;padding:0 20px;
+    font-family:"Archivo",sans-serif;font-weight:600;font-size:14px;
+    display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+    transition:border-color .2s, background .2s, transform .15s;
+  }
+  .navbtn:hover{border-color:var(--accent);color:var(--accent-strong)}
+  .navbtn:active{transform:scale(.97)}
+  .navbtn:disabled{opacity:.35;cursor:default}
+  .navbtn:disabled:hover{border-color:var(--line);color:var(--ink)}
+  .dots{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+  .dot{
+    appearance:none;border:none;cursor:pointer;padding:10px 4px;background:none;
+  }
+  .dot i{display:block;width:26px;height:4px;border-radius:2px;background:var(--line);transition:background .25s,width .25s}
+  .dot.active i{background:var(--accent);width:40px}
+  .dot:hover i{background:var(--accent-strong)}
+  @media (max-width:640px){.dot i{width:16px}.dot.active i{width:26px}.navbtn{padding:0 14px}}
+
+  /* ---------- deck ---------- */
+  .deck{position:fixed;inset:0;padding:64px 0 84px}
+  .slide{
+    position:absolute;inset:64px 0 84px 0;
+    overflow-y:auto;overflow-x:hidden;
+    display:none;
+    scrollbar-width:thin;
+  }
+  .slide.active{display:block;animation:slideIn .38s ease both}
+  .slide.active.rev{animation-name:slideInRev}
+  @keyframes slideIn{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+  @keyframes slideInRev{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){
+    .slide.active{animation:none}
+  }
+  .slide-inner{
+    max-width:1180px;margin:0 auto;min-height:100%;
+    padding:clamp(18px,4vh,44px) clamp(18px,4vw,44px);
+    display:flex;flex-direction:column;justify-content:center;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .navbtn,.btn,.contact-link{transition:none}
+  }
+
+  .kicker{
+    font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--accent-strong);
+    display:flex;align-items:center;gap:12px;margin:0 0 14px;
+  }
+  .kicker::before{content:"";width:34px;height:2px;background:var(--accent);display:inline-block}
+  h1{font-size:clamp(40px,7.2vw,84px);line-height:.98;margin:0;font-weight:900;letter-spacing:-.015em}
+  h2{font-size:clamp(30px,4.6vw,52px);line-height:1.04;margin:0 0 10px;font-weight:800;letter-spacing:-.01em}
+  .lede{font-size:clamp(16px,2vw,20px);line-height:1.55;color:var(--ink-soft);max-width:56ch;margin:14px 0 0}
+  .small{font-size:14px;line-height:1.6;color:var(--ink-soft)}
+
+  /* intro */
+  .intro-grid{display:grid;grid-template-columns:1.12fr .56fr .85fr;gap:clamp(22px,3.5vw,48px);align-items:center}
+  @media (max-width:1020px){
+    .intro-grid{grid-template-columns:1fr}
+    .portrait-card{max-width:300px}
+  }
+  .portrait-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);overflow:hidden;margin:0;
+  }
+  .portrait-card img{display:block;width:100%;height:auto;aspect-ratio:1110/1536;object-fit:cover}
+  .intro-name span{display:block}
+  .intro-name .accent-line{color:var(--accent-strong)}
+  .stat-row{display:flex;gap:clamp(18px,3vw,40px);flex-wrap:wrap;margin-top:34px}
+  .stat b{display:block;font-size:clamp(24px,3vw,34px);font-weight:800}
+  .stat span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)}
+  .skills-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;box-shadow:var(--shadow);
+  }
+  .skills-card h3{margin:0 0 16px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);font-weight:700}
+  .chiprow{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:999px;
+    background:var(--panel-2);border:1px solid var(--line);color:var(--ink);
+  }
+  .chip.hot{background:var(--accent-soft);border-color:transparent;color:var(--accent-strong)}
+  .now-list{margin:20px 0 0;padding:0;list-style:none}
+  .now-list li{padding:10px 0;border-top:1px dashed var(--line);font-size:14.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:12px}
+  .now-list li b{color:var(--ink);font-weight:700;text-align:right}
+
+  /* project layout */
+  .proj-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(24px,4.5vw,56px);align-items:center}
+  @media (max-width:920px){.proj-grid{grid-template-columns:1fr}}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 0}
+  .tag{font-family:"IBM Plex Mono",monospace;font-size:11.5px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;color:var(--ink-soft);background:var(--panel)}
+  .points{margin:20px 0 0;padding:0;list-style:none}
+  .points li{position:relative;padding:7px 0 7px 22px;font-size:15px;line-height:1.55;color:var(--ink-soft)}
+  .points li::before{content:"";position:absolute;left:0;top:15px;width:9px;height:9px;border-radius:2px;background:var(--accent)}
+  .points li b{color:var(--ink)}
+  .proj-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;
+    border-radius:999px;font-weight:700;font-size:14.5px;text-decoration:none;
+    background:var(--ink);color:var(--bg);border:1px solid var(--ink);
+    transition:transform .15s, background .2s;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent-strong)}
+  .demo-note{
+    display:inline-flex;align-items:center;gap:8px;margin-top:16px;
+    font-size:12.5px;color:var(--ink-faint);font-family:"IBM Plex Mono",monospace;
+  }
+  .demo-note::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+
+  /* visual panels */
+  .shot-frame{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .shot-frame .bar{
+    display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel-2);
+  }
+  .shot-frame .bar i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+  .shot-frame .bar span{margin-left:8px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink-faint)}
+  .shot-frame img{display:block;width:100%;height:auto}
+  .thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .thumb{
+    appearance:none;border:2px solid var(--line);border-radius:9px;padding:0;cursor:pointer;
+    overflow:hidden;width:86px;background:var(--panel);transition:border-color .2s;
+  }
+  .thumb img{display:block;width:100%;height:auto}
+  .thumb.active{border-color:var(--accent)}
+  .thumb:hover{border-color:var(--accent-strong)}
+
+  .dash{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:22px;
+  }
+  .dash-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}
+  .dash-head b{font-size:15px}
+  .dash-head span{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-faint);letter-spacing:.08em}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media (max-width:480px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  .kpi{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:13px 14px}
+  .kpi b{display:block;font-size:clamp(17px,2vw,21px);font-weight:800;letter-spacing:-.01em}
+  .kpi span{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-faint)}
+  .kpi em{font-style:normal;color:var(--teal);font-weight:700}
+  .chart-block{margin-top:18px}
+  .chart-title{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 10px;font-weight:700}
+  .bars{display:grid;gap:9px}
+  .bar-row{display:grid;grid-template-columns:118px 1fr 74px;gap:10px;align-items:center;font-size:13px}
+  .bar-row .lbl{color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar-row .val{font-family:"IBM Plex Mono",monospace;font-size:12.5px;text-align:right;color:var(--ink)}
+  .track{height:12px;background:var(--panel-2);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .fill{height:100%;background:var(--accent);border-radius:6px}
+  .fill.teal{background:var(--teal)}
+  .fill.red{background:var(--red)}
+  @media (max-width:480px){.bar-row{grid-template-columns:92px 1fr 62px}}
+
+  /* flow diagram */
+  .flow{display:grid;gap:0}
+  .flow-step{
+    display:flex;gap:14px;align-items:flex-start;background:var(--panel-2);
+    border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  }
+  .flow-step .n{
+    flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;
+  }
+  .flow-step b{display:block;font-size:15px;margin-bottom:2px}
+  .flow-step p{margin:0;font-size:13.5px;color:var(--ink-soft);line-height:1.5}
+  .flow-arrow{text-align:center;color:var(--accent);font-size:16px;line-height:1;padding:3px 0}
+
+  /* more-projects cards */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+  @media (max-width:860px){.cards{grid-template-columns:1fr}}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;display:flex;flex-direction:column;gap:10px;
+  }
+  .card h3{margin:0;font-size:19px;font-weight:800}
+  .card p{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink-soft);flex:1}
+  .card a{font-weight:700;font-size:14px;color:var(--accent-strong);text-decoration:none;display:inline-flex;gap:6px;align-items:center;min-height:36px}
+  .card a:hover{text-decoration:underline}
+
+  /* contact */
+  .contact-wrap{text-align:left;max-width:760px}
+  .contact-links{display:flex;flex-direction:column;gap:12px;margin-top:30px;max-width:520px}
+  .contact-link{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:16px 20px;text-decoration:none;color:var(--ink);min-height:60px;
+    transition:border-color .2s, transform .15s;
+  }
+  .contact-link:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .contact-link small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
+  .contact-link b{font-size:16.5px}
+  .contact-link .arr{color:var(--accent-strong);font-size:20px}
+  footer{margin-top:36px;font-size:12.5px;color:var(--ink-faint);font-family:"IBM Plex Mono",monospace}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="name">Mahmoud Abd Elkarem</span>
+    <span class="role">Data Analyst · Portfolio</span>
+  </div>
+  <div class="counter mono"><b id="cur">01</b> / <span id="total">11</span></div>
+</header>
+
+<main class="deck" id="deck">
+
+  <!-- 1 · INTRO -->
+  <section class="slide active" data-title="Intro">
+    <div class="slide-inner">
+      <div class="intro-grid">
+        <div>
+          <p class="kicker">Portfolio · Selected Work</p>
+          <h1 class="intro-name"><span>Mahmoud</span><span class="accent-line">Abd Elkarem</span></h1>
+          <p class="lede">Data Analyst &amp; AI Automation Specialist based in Egypt. I turn raw operational data into dashboards people actually use — Power BI reports with website-grade UX, clean star-schema models, and DAX that holds up under questions.</p>
+          <div class="stat-row">
+            <div class="stat"><b>50+</b><span>Projects shipped</span></div>
+            <div class="stat"><b>60+</b><span>BI dashboards</span></div>
+            <div class="stat"><b>50+</b><span>Documented DAX measures</span></div>
+          </div>
+        </div>
+        <figure class="portrait-card">
+          <img src="assets/portrait.jpg" alt="Portrait of Mahmoud Abd Elkarem" />
+        </figure>
+        <div class="skills-card">
+          <h3>Core toolkit</h3>
+          <div class="chiprow">
+            <span class="chip hot">Power BI</span><span class="chip hot">DAX</span><span class="chip hot">SQL</span>
+            <span class="chip">Python · pandas</span><span class="chip">Excel</span><span class="chip">Power Query</span>
+            <span class="chip">n8n Automation</span><span class="chip">Star Schema Modelling</span><span class="chip">AI Workflows</span>
+          </div>
+          <ul class="now-list">
+            <li><span>Data Analyst</span><b>SHABAKKAT KSA</b></li>
+            <li><span>Quality Analyst</span><b>OPERATE ICT</b></li>
+            <li><span>Based in</span><b>El-Mahalla / Cairo, Egypt</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · JUDRAN -->
+  <section class="slide" data-title="Judran">
+    <div class="slide-inner">
+      <div class="proj-grid">
+        <div>
+          <p class="kicker">Flagship · Power BI</p>
+          <h2>Judran — Home Décor Sales Analytics</h2>
+          <p class="small">An end-to-end Power BI report for a premium home décor &amp; furniture retailer, designed to feel like a website: branded landing page, pop-up filter panel, and one-click navigation over a star-schema model covering sales, products, customers, profitability, inventory and returns.</p>
+          <ul class="points">
+            <li><b>4 report pages</b> — Executive Overview, Product Performance, Customer Insights, Profitability &amp; Inventory.</li>
+            <li><b>Time intelligence in DAX</b> — 2024 vs 2025 trend, previous-year comparisons and growth %.</li>
+            <li><b>Real dataset</b> — 8,500 sales rows, 800 customers, 7 branches across 2024–2025.</li>
+          </ul>
+          <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span><span class="tag">Star Schema</span><span class="tag">Bookmarks UX</span></div>
+          <div class="proj-links">
+            <a class="btn" href="https://github.com/mabdelkarem72/judran-powerbi-sales-analytics" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </div>
+        <div>
+          <div class="shot-frame">
+            <div class="bar"><i></i><i></i><i></i><span class="shot-label" id="shotLabel">Executive Overview</span></div>
+            <img class="shot-main" id="judranShot" src="assets/judran-overview.png" alt="Judran Power BI dashboard — Executive Overview page" />
+          </div>
+          <div class="thumbs" role="group" aria-label="Judran report pages">
+            <button class="thumb active" aria-label="Show Executive Overview page" data-src="assets/judran-overview.png" data-label="Executive Overview" data-alt="Judran Power BI dashboard — Executive Overview page"><img src="assets/judran-overview.png" alt="Executive Overview thumbnail" /></button>
+            <button class="thumb" aria-label="Show Product Performance page" data-src="assets/judran-products.png" data-label="Product Performance" data-alt="Judran Power BI dashboard — Product Performance page"><img src="assets/judran-products.png" alt="Product Performance thumbnail" /></button>
+            <button class="thumb" aria-label="Show Customer Insights page" data-src="assets/judran-customers.png" data-label="Customer Insights" data-alt="Judran Power BI dashboard — Customer Insights page"><img src="assets/judran-customers.png" alt="Customer Insights thumbnail" /></button>
+            <button class="thumb" aria-label="Show Data Model page" data-src="assets/judran-model.png" data-label="Data Model — Star Schema" data-alt="Judran Power BI dashboard — Data Model page, star schema"><img src="assets/judran-model.png" alt="Data model thumbnail" /></button>
+          </div>
+          <div class="kpis" style="margin-top:14px">
+            <div class="kpi"><b>82.25M</b><span>Net sales</span></div>
+            <div class="kpi"><b>33.18%</b><span>Profit margin</span></div>
+            <div class="kpi"><b>71.13%</b><span>Repeat customers</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · NILECART -->
+  <section class="slide" data-title="NileCart">
+    <div class="slide-inner">
+      <div class="proj-grid">
+        <div>
+          <p class="kicker">Showcase · E-commerce</p>
+          <h2>NileCart — E-commerce Sales &amp; Returns</h2>
+          <p class="small">A Power BI analytics build for an online retailer selling electronics, fashion, home &amp; kitchen, beauty, sports and grocery across Egypt — one trusted view of revenue, margin, discounts and the profit leaked to returns.</p>
+          <ul class="points">
+            <li><b>Two shared facts</b> — sales and returns on conformed dimensions, so any KPI traces down to the order line.</li>
+            <li><b>14 documented DAX measures</b> — return rate, repeat-customer logic, time intelligence.</li>
+            <li><b>Returns deep-dive</b> — return rate by category and reason, refund trend, net revenue after refunds.</li>
+            <li><b>Growth +46.2% YoY</b> — revenue rose from EGP 4.37M (2024) to EGP 6.38M (2025); EGP 639,684 was refunded across 540 returns.</li>
+          </ul>
+          <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">SQL</span><span class="tag">Python · pandas</span><span class="tag">Star Schema</span></div>
+          <span class="demo-note">Showcase build — sample dataset generated to demonstrate modelling &amp; DAX</span>
+        </div>
+        <div>
+          <div class="shot-frame">
+            <div class="bar"><i></i><i></i><i></i><span class="shot-label">Executive Overview</span></div>
+            <img class="shot-main" src="assets/nilecart-overview.png" alt="NileCart Power BI dashboard — Executive Overview page" />
+          </div>
+          <div class="thumbs" role="group" aria-label="NileCart report pages">
+            <button class="thumb active" aria-label="Show Executive Overview page" data-src="assets/nilecart-overview.png" data-label="Executive Overview" data-alt="NileCart Power BI dashboard — Executive Overview page"><img src="assets/nilecart-overview.png" alt="Executive Overview thumbnail" /></button>
+            <button class="thumb" aria-label="Show Returns Deep-Dive page" data-src="assets/nilecart-returns.png" data-label="Returns Deep-Dive" data-alt="NileCart Power BI dashboard — Returns Deep-Dive page"><img src="assets/nilecart-returns.png" alt="Returns Deep-Dive thumbnail" /></button>
+          </div>
+          <div class="kpis" style="margin-top:14px">
+            <div class="kpi"><b>EGP 10.75M</b><span>Total revenue</span></div>
+            <div class="kpi"><b>43.93%</b><span>Profit margin</span></div>
+            <div class="kpi"><b>+46.2%</b><span>Revenue growth YoY</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · WASLA -->
+  <section class="slide" data-title="Wasla">
+    <div class="slide-inner">
+      <div class="proj-grid">
+        <div>
+          <p class="kicker">Showcase · Logistics</p>
+          <h2>Wasla — Delivery Operations Analytics</h2>
+          <p class="small">Operations analytics for a last-mile delivery company: 9,000 shipments across 10 hubs, 80 couriers and 30 zones. Built around the three numbers a delivery business lives by — did it arrive, did it arrive on time, and what did it cost?</p>
+          <ul class="points">
+            <li><b>SLA deep-dives</b> — on-time % by hub and zone, late-delivery heat table, first-attempt success.</li>
+            <li><b>Role-playing dates in DAX</b> — order, promised and actual delivery dates via USERELATIONSHIP.</li>
+            <li><b>Cost view</b> — cost per delivery by zone tier and distance band, COD vs prepaid mix, margin per hub.</li>
+            <li><b>Where lateness concentrates</b> — worst zone: Suez – Suburban (48.72% late); busiest hub: Port Said (825 delivered).</li>
+          </ul>
+          <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">SLA Analytics</span><span class="tag">Power Query</span><span class="tag">Python · pandas</span></div>
+          <span class="demo-note">Showcase build — sample dataset generated to demonstrate modelling &amp; DAX</span>
+        </div>
+        <div>
+          <div class="shot-frame">
+            <div class="bar"><i></i><i></i><i></i><span class="shot-label">Operations Overview</span></div>
+            <img class="shot-main" src="assets/wasla-overview.png" alt="Wasla Power BI dashboard — Operations Overview page" />
+          </div>
+          <div class="thumbs" role="group" aria-label="Wasla report pages">
+            <button class="thumb active" aria-label="Show Operations Overview page" data-src="assets/wasla-overview.png" data-label="Operations Overview" data-alt="Wasla Power BI dashboard — Operations Overview page"><img src="assets/wasla-overview.png" alt="Operations Overview thumbnail" /></button>
+            <button class="thumb" aria-label="Show SLA Deep-Dive page" data-src="assets/wasla-sla.png" data-label="SLA Deep-Dive" data-alt="Wasla Power BI dashboard — SLA Deep-Dive page"><img src="assets/wasla-sla.png" alt="SLA Deep-Dive thumbnail" /></button>
+          </div>
+          <div class="kpis" style="margin-top:14px">
+            <div class="kpi"><b>9,000</b><span>Shipments</span></div>
+            <div class="kpi"><b>83.51%</b><span>Delivered</span></div>
+            <div class="kpi"><b>56.96%</b><span>On-time</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · TALENTLENS -->
+  <section class="slide" data-title="TalentLens">
+    <div class="slide-inner">
+      <div class="proj-grid">
+        <div>
+          <p class="kicker">Showcase · HR Analytics</p>
+          <h2>TalentLens — Workforce Analytics</h2>
+          <p class="small">People analytics for a mid-size company, modelled the way HR data actually behaves: employees change over time, so the core fact is a monthly snapshot — one row per employee per month — backed by an events fact for hires, exits and promotions.</p>
+          <ul class="points">
+            <li><b>Point-in-time headcount in DAX</b> — snapshot logic instead of spreadsheet archaeology.</li>
+            <li><b>Attrition analysis</b> — rate by department, level and branch; tenure profile of leavers vs stayers.</li>
+            <li><b>Cost &amp; attendance</b> — payroll trend, salary distribution, absenteeism and overtime drivers.</li>
+            <li><b>Movement 2024–2025</b> — 169 hires vs 69 exits; Sales is the largest department (127 active) and Customer Support loses the most people (12 exits).</li>
+          </ul>
+          <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Snapshot Modelling</span><span class="tag">SQL</span><span class="tag">Python · pandas</span></div>
+          <span class="demo-note">Showcase build — sample dataset generated to demonstrate modelling &amp; DAX</span>
+        </div>
+        <div>
+          <div class="shot-frame">
+            <div class="bar"><i></i><i></i><i></i><span class="shot-label">Workforce Overview</span></div>
+            <img class="shot-main" src="assets/talentlens-overview.png" alt="TalentLens Power BI dashboard — Workforce Overview page" />
+          </div>
+          <div class="thumbs" role="group" aria-label="TalentLens report pages">
+            <button class="thumb active" aria-label="Show Workforce Overview page" data-src="assets/talentlens-overview.png" data-label="Workforce Overview" data-alt="TalentLens Power BI dashboard — Workforce Overview page"><img src="assets/talentlens-overview.png" alt="Workforce Overview thumbnail" /></button>
+            <button class="thumb" aria-label="Show Attrition Analysis page" data-src="assets/talentlens-attrition.png" data-label="Attrition Analysis" data-alt="TalentLens Power BI dashboard — Attrition Analysis page"><img src="assets/talentlens-attrition.png" alt="Attrition Analysis thumbnail" /></button>
+          </div>
+          <div class="kpis" style="margin-top:14px">
+            <div class="kpi"><b>674</b><span>Headcount</span></div>
+            <div class="kpi"><b>10.71%</b><span>Attrition rate</span></div>
+            <div class="kpi"><b>3.82 / 5</b><span>Avg performance</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · INVOICE SCANNER -->
+  <section class="slide" data-title="Invoice Scanner">
+    <div class="slide-inner">
+      <div class="proj-grid">
+        <div>
+          <p class="kicker">Automation · n8n + AI</p>
+          <h2>Invoice Scanner — Telegram → Google Sheets</h2>
+          <p class="small">An AI-powered automation that removes manual invoice entry: send a photo of an invoice to a Telegram bot, and the structured data lands in Google Sheets — vendor, items, totals — ready to use.</p>
+          <ul class="points">
+            <li><b>Built with n8n</b> — Telegram trigger, AI extraction, Sheets append, fully hands-off after sending the photo.</li>
+            <li><b>AI vision extraction</b> — reads invoice images and returns clean structured fields.</li>
+            <li><b>Practical automation</b> — the same pattern extends to receipts, forms and any photo-to-table workflow.</li>
+          </ul>
+          <div class="tags"><span class="tag">n8n</span><span class="tag">AI / OCR</span><span class="tag">Telegram Bot API</span><span class="tag">Google Sheets API</span></div>
+          <div class="proj-links">
+            <a class="btn" href="https://github.com/mabdelkarem72/Invoice-Scanner---Telegram-to-Google-Sheets" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </div>
+        <div class="dash">
+          <div class="dash-head"><b>How it works</b><span>n8n workflow</span></div>
+          <div class="flow">
+            <div class="flow-step"><span class="n">1</span><div><b>Photo sent on Telegram</b><p>A user photographs any paper or PDF invoice and sends it to the bot — no app, no form.</p></div></div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step"><span class="n">2</span><div><b>n8n picks it up</b><p>The Telegram trigger fires the workflow instantly and passes the image to the AI step.</p></div></div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step"><span class="n">3</span><div><b>AI extracts the fields</b><p>Vendor, date, line items and totals are read from the image and returned as structured data.</p></div></div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step"><span class="n">4</span><div><b>Row lands in Google Sheets</b><p>The invoice is appended as a clean row — searchable, summable, ready for reporting.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · TELECOM QC -->
+  <section class="slide" data-title="Telecom QC">
+    <div class="slide-inner">
+      <div class="proj-grid">
+        <div>
+          <p class="kicker">Quality Analytics · Excel / BI</p>
+          <h2>Telecom QC Dashboard — NOK Analysis</h2>
+          <p class="small">A quality dashboard analysing NOK (Not OK) critical &amp; major checklist items affecting network reliability and safety across regions, sites and activity types — the kind of audit data I work with daily as a Quality Analyst.</p>
+          <ul class="points">
+            <li><b>Root-cause view</b> — top failing items are power and environmental: main/major power alarms (342), door alarms (316), breaker &amp; wiring (312).</li>
+            <li><b>Compliance gap made visible</b> — NOK items run at ~60.1% vs ~38.1% OK, by region and site.</li>
+            <li><b>Built from real audit workbooks</b> — multiple Excel audit files consolidated into one view.</li>
+          </ul>
+          <div class="tags"><span class="tag">Excel</span><span class="tag">Quality Dashboards</span><span class="tag">Audit Data</span><span class="tag">Root-Cause Analysis</span></div>
+          <div class="proj-links">
+            <a class="btn" href="https://github.com/mabdelkarem72/Telecom-QC-Dashboard" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </div>
+        <div class="dash">
+          <div class="dash-head"><b>QC · Coverage &amp; Findings</b><span>Audit summary</span></div>
+          <div class="kpis">
+            <div class="kpi"><b>648</b><span>Work orders</span></div>
+            <div class="kpi"><b>512</b><span>Sites</span></div>
+            <div class="kpi"><b>27.8K</b><span>Checklist items</span></div>
+            <div class="kpi"><b>7</b><span>Regions</span></div>
+            <div class="kpi"><b>~60.1%</b><span>NOK items</span></div>
+            <div class="kpi"><b>~38.1%</b><span>OK items</span></div>
+          </div>
+          <div class="chart-block">
+            <p class="chart-title">Top NOK items · cases</p>
+            <div class="bars">
+              <div class="bar-row"><span class="lbl">Power alarms</span><div class="track"><div class="fill red" style="width:100%"></div></div><span class="val">342</span></div>
+              <div class="bar-row"><span class="lbl">Door alarms</span><div class="track"><div class="fill red" style="width:92%"></div></div><span class="val">316</span></div>
+              <div class="bar-row"><span class="lbl">Breaker &amp; wiring</span><div class="track"><div class="fill red" style="width:91%"></div></div><span class="val">312</span></div>
+              <div class="bar-row"><span class="lbl">AC temperature</span><div class="track"><div class="fill" style="width:84%"></div></div><span class="val">288</span></div>
+            </div>
+            <p class="small" style="margin:12px 0 0">Insight: most failures trace back to <b>power systems and environmental controls</b> — the two things that decide site stability.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · REAL ESTATE PROJECT CONTROLS -->
+  <section class="slide" data-title="Real Estate Controls">
+    <div class="slide-inner">
+      <div class="proj-grid">
+        <div>
+          <p class="kicker">Project Controls · Construction BI</p>
+          <h2>Real Estate — Project Controls Dashboard</h2>
+          <p class="small">A portfolio-level project controls report for a 28-project Abu Dhabi real estate portfolio — residential towers, villas, mixed-use, hospitality and infrastructure — giving leadership one view of cost, schedule and risk instead of 28 separate spreadsheets.</p>
+          <ul class="points">
+            <li><b>Earned value at the centre</b> — budget vs actual cost, schedule &amp; cost variance, and SPI / CPI tracked per project and rolled up to portfolio level (SPI 0.90 · CPI 0.94).</li>
+            <li><b>Risk register with teeth</b> — 210 logged risks on a severity × probability heatmap, with potential impact by category; scope change is the costliest exposure.</li>
+            <li><b>Status that tells the truth</b> — 16 of 28 projects flagged At Risk and 4 in Critical Delay, surfaced on the overview — not buried in a table.</li>
+          </ul>
+          <div class="tags"><span class="tag">Project Controls</span><span class="tag">Earned Value · SPI / CPI</span><span class="tag">Risk Analytics</span><span class="tag">CSV Data Model</span></div>
+          <div class="proj-links">
+            <a class="btn" href="https://github.com/mabdelkarem72/mock-28-project-real-estate-" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <span class="demo-note">Portfolio build — synthetic dataset modelling a 28-project portfolio</span>
+        </div>
+        <div>
+          <div class="shot-frame">
+            <div class="bar"><i></i><i></i><i></i><span class="shot-label">Portfolio Overview</span></div>
+            <img class="shot-main" src="assets/realestate-1.png" alt="Real Estate Project Controls dashboard — Portfolio Overview page" />
+          </div>
+          <div class="thumbs" role="group" aria-label="Real Estate Project Controls report pages">
+            <button class="thumb active" aria-label="Show Portfolio Overview page" data-src="assets/realestate-1.png" data-label="Portfolio Overview" data-alt="Real Estate Project Controls dashboard — Portfolio Overview page"><img src="assets/realestate-1.png" alt="Portfolio Overview thumbnail" /></button>
+            <button class="thumb" aria-label="Show Schedule vs Cost performance page" data-src="assets/realestate-2.png" data-label="Schedule vs Cost · SPI × CPI" data-alt="Real Estate Project Controls dashboard — Schedule vs Cost performance scatter, SPI by CPI"><img src="assets/realestate-2.png" alt="Schedule vs Cost performance thumbnail" /></button>
+            <button class="thumb" aria-label="Show Risk Heatmap page" data-src="assets/realestate-3.png" data-label="Risk Register · Heatmap &amp; Impact" data-alt="Real Estate Project Controls dashboard — Risk heatmap and potential impact by category"><img src="assets/realestate-3.png" alt="Risk heatmap thumbnail" /></button>
+            <button class="thumb" aria-label="Show Risk Register detail page" data-src="assets/realestate-4.png" data-label="Risk Register · Detail" data-alt="Real Estate Project Controls dashboard — Risk Register detail table"><img src="assets/realestate-4.png" alt="Risk register detail thumbnail" /></button>
+          </div>
+          <div class="kpis" style="margin-top:14px">
+            <div class="kpi"><b>28</b><span>Projects tracked</span></div>
+            <div class="kpi"><b>AED 13.69B</b><span>Total budget</span></div>
+            <div class="kpi"><b>210</b><span>Risks logged</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · WEATHER DASHBOARD -->
+  <section class="slide" data-title="Weather Dashboard">
+    <div class="slide-inner">
+      <div class="proj-grid">
+        <div>
+          <p class="kicker">Power BI · Live API Data</p>
+          <h2>Weather Intelligence Dashboard — Egypt</h2>
+          <p class="small">A fully dynamic Power BI dashboard for Egyptian cities, powered by live WeatherAPI data instead of a static file: pick a city and the whole page — current conditions, forecasts, air quality and astronomy — updates straight from the API.</p>
+          <ul class="points">
+            <li><b>Live API integration</b> — Power BI pulls WeatherAPI forecast data (current, hourly &amp; 7-day) via GET requests with auto-refresh; no manual data entry, ever.</li>
+            <li><b>7 Egyptian cities</b> — Alexandria, Aswan, Cairo, Dahab, Hurghada, Luxor and Sharm El Sheikh, switched from one selector over a live map of Egypt.</li>
+            <li><b>Air quality &amp; astronomy</b> — PM10 / PM2.5, CO, SO<sub>2</sub>, NO<sub>2</sub> and O<sub>3</sub> readings behind a quality gauge, plus sunrise &amp; sunset cards and hourly rain probability.</li>
+            <li><b>Star-schema model</b> — a Locations dimension at the centre with Current, Forecast_Day and Forecast_Hour tables, so every visual filters from one clean model.</li>
+          </ul>
+          <div class="tags"><span class="tag">Power BI</span><span class="tag">WeatherAPI</span><span class="tag">REST API</span><span class="tag">DAX</span><span class="tag">Power Query</span><span class="tag">Star Schema</span></div>
+          <div class="proj-links">
+            <a class="btn" href="https://github.com/mabdelkarem72/Weather-API" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </div>
+        <div>
+          <div class="shot-frame">
+            <div class="bar"><i></i><i></i><i></i><span class="shot-label">Live Dashboard · Egypt Map</span></div>
+            <img class="shot-main" src="assets/weather-dashboard.jpg" alt="Weather Intelligence Dashboard — live Power BI page with Egypt map, city selector and 7-day forecast" />
+          </div>
+          <div class="thumbs" role="group" aria-label="Weather Dashboard views">
+            <button class="thumb active" aria-label="Show live dashboard page" data-src="assets/weather-dashboard.jpg" data-label="Live Dashboard · Egypt Map" data-alt="Weather Intelligence Dashboard — live Power BI page with Egypt map, city selector and 7-day forecast"><img src="assets/weather-dashboard.jpg" alt="Live dashboard thumbnail" /></button>
+            <button class="thumb" aria-label="Show Alexandria city detail page" data-src="assets/weather-city.jpg" data-label="City Detail · Alexandria" data-alt="Weather Intelligence Dashboard — Alexandria detail page with air quality gauge and rain chances"><img src="assets/weather-city.jpg" alt="Alexandria city detail thumbnail" /></button>
+            <button class="thumb" aria-label="Show data model page" data-src="assets/weather-model.jpg" data-label="Data Model · Star Schema" data-alt="Weather Intelligence Dashboard — data model view, star schema with Locations, Current, Forecast Day and Forecast Hour tables"><img src="assets/weather-model.jpg" alt="Data model thumbnail" /></button>
+          </div>
+          <div class="kpis" style="margin-top:14px">
+            <div class="kpi"><b>7</b><span>Cities covered</span></div>
+            <div class="kpi"><b>7-day</b><span>Forecast + hourly</span></div>
+            <div class="kpi"><b>6</b><span>Air-quality metrics</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · TELEGRAM DATA ANALYTICS BOT -->
+  <section class="slide" data-title="Telegram Analytics Bot">
+    <div class="slide-inner">
+      <div class="proj-grid">
+        <div>
+          <p class="kicker">Automation · n8n + AI</p>
+          <h2>Telegram Data Analytics Bot</h2>
+          <p class="small">An AI-powered bot that puts business data inside Telegram: ask a question in plain language and get a data-driven answer back — with a chart — in seconds. No dashboard to open, no report to request.</p>
+          <ul class="points">
+            <li><b>Natural-language questions</b> — an AI query planner (Gemini) interprets the question, profiles the data and plans the calculation before anything is computed.</li>
+            <li><b>Real data, real answers</b> — connected to a 35,400-row Google Sheets dataset; in testing it correctly ranked quality (NOK) records by city — Jeddah highest at 2,152 of 8,027 records.</li>
+            <li><b>Charts generated on the fly</b> — the workflow calculates the metrics, renders a chart image and replies in the same chat, with a text-only fallback if charting fails.</li>
+          </ul>
+          <div class="tags"><span class="tag">n8n</span><span class="tag">Gemini AI</span><span class="tag">Telegram Bot API</span><span class="tag">Google Sheets</span><span class="tag">Conversational Analytics</span></div>
+          <div class="proj-links">
+            <a class="btn" href="https://github.com/mabdelkarem72/Telegram-Data-Analytics-Bot-" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </div>
+        <div>
+          <div class="shot-frame">
+            <div class="bar"><i></i><i></i><i></i><span class="shot-label">Bot in Action · Chart Answers</span></div>
+            <img class="shot-main" src="assets/telegrambot-1.png" alt="Telegram Data Analytics Bot — chat conversation with chart answers" />
+          </div>
+          <div class="thumbs" role="group" aria-label="Telegram Data Analytics Bot views">
+            <button class="thumb active" aria-label="Show bot chat conversation" data-src="assets/telegrambot-1.png" data-label="Bot in Action · Chart Answers" data-alt="Telegram Data Analytics Bot — chat conversation with chart answers"><img src="assets/telegrambot-1.png" alt="Bot chat thumbnail" /></button>
+            <button class="thumb" aria-label="Show n8n workflow" data-src="assets/telegrambot-2.png" data-label="n8n Workflow" data-alt="Telegram Data Analytics Bot — n8n workflow canvas"><img src="assets/telegrambot-2.png" alt="n8n workflow thumbnail" /></button>
+          </div>
+          <div class="kpis" style="margin-top:14px">
+            <div class="kpi"><b>35,400</b><span>Rows queried</span></div>
+            <div class="kpi"><b>2</b><span>Gemini AI stages</span></div>
+            <div class="kpi"><b>0</b><span>Dashboards to open</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · MORE WORK -->
+  <section class="slide" data-title="More work">
+    <div class="slide-inner">
+      <p class="kicker">Also on GitHub</p>
+      <h2>More projects</h2>
+      <p class="lede" style="margin-top:6px">API-driven dashboards and Python analysis work from my GitHub.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>Heart Disease EDA</h3>
+          <p>Exploratory data analysis in Python on 303 patients and 14 clinical features: data cleaning, coded-feature decoding, age-group engineering, and the patterns that matter — highest risk at 55–65, and a near-balanced 54/46 target split.</p>
+          <div class="chiprow"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">EDA</span></div>
+          <a href="https://github.com/mabdelkarem72/-Data-Analysis-of-a-Heart-Disease-Dataset" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+        <article class="card">
+          <h3>Quick Translate Excel Saver</h3>
+          <p>A small Python utility that translates text and saves the results straight into Excel — built to speed up a repetitive documentation task and typical of the small automations I build around my analysis work.</p>
+          <div class="chiprow"><span class="chip">Python</span><span class="chip">Excel</span><span class="chip">Automation</span></div>
+          <a href="https://github.com/mabdelkarem72/Quick-Translate-Excel-Saver" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 · CONTACT -->
+  <section class="slide" data-title="Contact">
+    <div class="slide-inner">
+      <div class="contact-wrap">
+        <p class="kicker">Contact</p>
+        <h2>Let&rsquo;s turn your data<br />into decisions.</h2>
+        <p class="lede">Open to Data Analyst and BI roles across Egypt and the Gulf — dashboards, reporting automation, and quality analytics. The fastest way to reach me is email or LinkedIn.</p>
+        <div class="contact-links">
+          <a class="contact-link" href="mailto:mabdelkarem72@gmail.com">
+            <span><small>Email</small><b>mabdelkarem72@gmail.com</b></span><span class="arr">→</span>
+          </a>
+          <a class="contact-link" href="https://www.linkedin.com/in/Mahmoud-Abd-Elkarem" target="_blank" rel="noopener">
+            <span><small>LinkedIn</small><b>Mahmoud Abd Elkarem</b></span><span class="arr">→</span>
+          </a>
+          <a class="contact-link" href="https://github.com/mabdelkarem72" target="_blank" rel="noopener">
+            <span><small>GitHub</small><b>github.com/mabdelkarem72</b></span><span class="arr">→</span>
+          </a>
+        </div>
+        <footer>Mahmoud Abd Elkarem · Data Analyst &amp; AI Automation Specialist · Egypt (Africa/Cairo)</footer>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="controls" aria-label="Slide navigation">
+  <button class="navbtn" id="prevBtn" aria-label="Previous slide">← Prev</button>
+  <div class="dots" id="dots" role="tablist" aria-label="Slides"></div>
+  <button class="navbtn" id="nextBtn" aria-label="Next slide">Next →</button>
+</nav>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dotsWrap = document.getElementById('dots');
+  var cur = document.getElementById('cur');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var idx = 0;
+
+  document.getElementById('total').textContent = String(slides.length).padStart(2,'0');
+
+  slides.forEach(function(s, i){
+    var d = document.createElement('button');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.setAttribute('aria-label', 'Go to slide ' + (i + 1) + ': ' + (s.getAttribute('data-title') || ''));
+    d.innerHTML = '<i></i>';
+    d.addEventListener('click', function(){ go(i); });
+    dotsWrap.appendChild(d);
+  });
+  var dots = Array.prototype.slice.call(dotsWrap.children);
+
+  function go(n){
+    if (n < 0 || n >= slides.length || n === idx) { update(); return; }
+    var back = n < idx;
+    slides[idx].classList.remove('active','rev');
+    idx = n;
+    slides[idx].classList.toggle('rev', back);
+    slides[idx].classList.add('active');
+    slides[idx].scrollTop = 0;
+    update();
+  }
+  function update(){
+    cur.textContent = String(idx + 1).padStart(2,'0');
+    dots.forEach(function(d, i){ d.classList.toggle('active', i === idx); });
+    prevBtn.disabled = idx === 0;
+    nextBtn.disabled = idx === slides.length - 1;
+    nextBtn.textContent = idx === slides.length - 1 ? 'End' : 'Next →';
+  }
+  prevBtn.addEventListener('click', function(){ go(idx - 1); });
+  nextBtn.addEventListener('click', function(){ go(idx + 1); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(idx + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+  });
+
+  var startX = null, startY = null;
+  document.addEventListener('touchstart', function(e){
+    startX = e.changedTouches[0].clientX; startY = e.changedTouches[0].clientY;
+  }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if (startX === null) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    var dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+      go(dx < 0 ? idx + 1 : idx - 1);
+    }
+    startX = null;
+  }, {passive:true});
+
+  // Dashboard galleries (one per project slide)
+  document.querySelectorAll('.thumb').forEach(function(t){
+    t.addEventListener('click', function(){
+      var section = t.closest('section');
+      if (!section) return;
+      section.querySelectorAll('.thumb').forEach(function(x){ x.classList.remove('active'); });
+      t.classList.add('active');
+      var main = section.querySelector('.shot-main');
+      var lbl = section.querySelector('.shot-label');
+      if (main) {
+        main.src = t.getAttribute('data-src');
+        var a = t.getAttribute('data-alt');
+        if (a) main.alt = a;
+      }
+      if (lbl) lbl.textContent = t.getAttribute('data-label');
+    });
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>
